@@ -10,12 +10,12 @@
 	section {   
         position: relative;
         overflow: hidden;
-        margin: var(--size-7) 0;  
+        margin-top: var(--size-6);  
 
-		/* a {
+		a {
 			padding: var(--size-1);
 			margin: 0 var(--size-4);
-		} */
+		}
 
 		ul { 
 			margin: 1.5rem 5vw;
@@ -25,17 +25,18 @@
             z-index: 1;
             width: fit-content;
             position: relative;
-			padding: var(--size-4);
+            background-color: var(--hallow); 
+            border-radius: var(--rad-Tiny);
+            backdrop-filter: blur(10px);
+            --webkit-backdrop-filter: blur(1.5px);
         }
-
-		p, h2, h3, h4 {
-			padding: var(--size-4);
-			/* text-shadow: var(--shadow-Txt); */
-			font-weight: 500;
-		}
         
         img {
-            width: 100%;
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 70%;
+            height: 70%;
             object-fit: cover; 
             z-index: 0;  
         }
@@ -43,14 +44,11 @@
 
     .right-Align {  
         text-align: right; 
-		
+
         h3 {
+            margin-left: 30%;
             padding: var(--size-1);
         }
-
-		h4 {
-			margin-left: auto;
-		}
         img {  
             left: 0; 
 	} 
@@ -63,32 +61,22 @@
         }
     }
 
-    /* @media only screen and (min-width: 768px) { 
+    @media only screen and (min-width: 768px) { 
         section {
             p { 
                 width: 60%;
             }
         }
-	} */
+	}
 	
 
 	@media only screen and (min-width: 1024px) { 
 		grid-template-columns: repeat(2, 1fr);
-		width: 70vw;
-		margin: 0 15vw;
 	}
 
 	@media only screen and (min-width: 1440px) { 
-		width: 60vw;
-		margin: 0 20vw;
-
-			section {    
-				img {
-            		width: 80%;
-            		height: 80%;
-					margin-top: 10%; 
-        }
-    }
+		width: 80vw;
+		margin: 0 10vw;
 	}
 }
 
@@ -96,6 +84,10 @@
 	@media only screen and (min-width: 1024px) {  
 		grid-column: span 2;  
 	}  
+
+		/* @media only screen and (min-width: 1440px) {
+		grid-column:   span 3;  
+	} */
 
 	& h3, p{
         @media (prefers-color-scheme: light) {
@@ -123,8 +115,8 @@
 	}
 }
 
+ /* Simp Grid  */
 
-	/* 🦕  🦖🦖🦖 🦕 🦕  Simple Grid 💀= 💣 🌠 */
 .grid-Simple {
 	display: grid;
 	grid-template-columns: 1fr;
@@ -133,9 +125,7 @@
 		grid-template-columns: repeat(2, 1fr);
 }
 }
-
-
-	/* 🦕  🦖🦖🦖 🦕 🦕  5 Block  💀= 💣 🌠 */
+	/* 5 block grid */
 	.grid-5col {
 		display: grid;
 		grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
@@ -152,32 +142,7 @@
 		}
 	}
 
-
-		/* 🦕  🦖🦖🦖 🦕 🦕  Side Scroll 💀= 💣 🌠 */
-		.grid-SideScroll {
-		display: grid;
-		grid-auto-flow: column;
-		grid-auto-columns: 1fr;
-		grid-template-rows: repeat(1, auto);
-		gap: 1rem;
-		padding: 1rem;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
-		scroll-behavior: smooth;
-		scrollbar-width: thin;
-
-		button {
-			border: none;
-			cursor: pointer;
-		}
-
-		@media only screen and (min-width: 1024px) {
-			grid-template-rows: repeat(2, auto);
-		}
-	}
-
-
-	/* 🦕  🦖🦖🦖 🦕 🦕  Glassmorphic 💀= 💣 🌠 */
+	/* Glassmorphism flip cards grid */
 .grid-Glass-Flip {
 	background-size: cover;
 	background-position: center;
