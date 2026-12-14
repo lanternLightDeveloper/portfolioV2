@@ -1,15 +1,15 @@
 <script lang="ts">
-	import Twitt from '$lib/svg/birdy.svelte'
-	import Insta from '$lib/svg/insta.svelte'
-	import FaBoo from '$lib/svg/faBoo.svelte'
+	import Twitt from '$lib/svg/birdy.svelte';
+	import Insta from '$lib/svg/insta.svelte';
+	import FaBoo from '$lib/svg/faBoo.svelte';
 
-	import { enhance } from '$app/forms'
+	import { enhance } from '$app/forms';
 
-	let formSubmitted = false
+	let formSubmitted = false;
 
 	const handleSubmit = () => {
-		formSubmitted = true
-	}
+		formSubmitted = true;
+	};
 </script>
 
 <svelte:head>
@@ -43,10 +43,10 @@
 			use:enhance={({ formElement, formData, action, cancel }) => {
 				return async ({ result, update }) => {
 					if (result.type === 'success') {
-						handleSubmit()
-						await update()
+						handleSubmit();
+						await update();
 					}
-				}
+				};
 			}}
 			enctype="multipart/form-data"
 		>
@@ -65,7 +65,7 @@
 			<label for="message">Message</label>
 			<textarea id="message" name="message" placeholder="Enter your message" required></textarea>
 
-			<button class="button-Ghost" type="submit">Submit</button>
+			<button class="btn-Ghost" type="submit">Submit</button>
 		</form>
 	{:else}
 		<p>Thank you for the message! I will get back to you as soon as I can.</p>
@@ -78,8 +78,21 @@
 	</section>
 </main>
 
-<!--svelte-ignore css-unused-selector -->
 <style>
+	main {
+		height: 90vh;
+	}
+
+	form {
+		@media (min-width: 1024px) {
+			width: 60vw;
+		}
+
+		@media (min-width: 1440px) {
+			width: 40vw;
+		}
+	}
+
 	/* Reflective Follow  */
 	.follow {
 		display: flex;
@@ -98,7 +111,7 @@
 			color: var(--txt-1);
 			text-decoration: none;
 			overflow: hidden;
-			transition: var(--ani-Speed);
+			transition: var(--animation-Speed);
 			-webkit-box-reflect: below 1px linear-gradient(transparent, #0003);
 		}
 
@@ -111,7 +124,7 @@
 			background: #e42886;
 			color: rgb(201, 201, 201);
 			box-shadow: 0 0 50px #e42886;
-			transition-delay: var(--ani-Speed);
+			transition-delay: var(--animation-Speed);
 		}
 
 		& a:before {

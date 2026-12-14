@@ -9,7 +9,8 @@
 		{ label: 'Contact', href: '/Contact', id: 2 },
 		{ label: 'Services', href: '/Services', id: 3 },
 		{ label: 'Projects', href: '/Projects', id: 4 },
-		{ label: 'About ', href: '/About', id: 5 }
+		{ label: 'About ', href: '/About', id: 5 },
+		{ label: 'Cv', href: '/Cv', id: 6 }
 	];
 
 	let showScrollButton = $state(false);
@@ -28,6 +29,15 @@
 		window.addEventListener('scroll', handleScroll);
 		return () => window.removeEventListener('scroll', handleScroll);
 	});
+
+	let theme = $state('dark');
+	const themes = ['dark', 'light', 'colorblind', 'headache'];
+
+	function setTheme(newTheme) {
+		theme = newTheme;
+		document.documentElement.setAttribute('data-theme', theme);
+		localStorage.setItem('theme', theme);
+	}
 </script>
 
 <div>
@@ -38,7 +48,7 @@
 	{#if isMenuOpen}
 		<div class="menu-overlay">
 			<div class="menu-content">
-				{#each menuItems as item, i}
+				{#each menuItems as item, i (item.id)}
 					<a
 						href={item.href}
 						class="menu-link"
@@ -52,6 +62,14 @@
 						{item.label}
 					</a>
 				{/each}
+
+				<div class="theme-picker">
+					{#each themes as t (t)}
+						<button class="btn btn-Wave" class:selected={theme === t} onclick={() => setTheme(t)}>
+							{t}
+						</button>
+					{/each}
+				</div>
 			</div>
 		</div>
 	{/if}
@@ -61,7 +79,6 @@
 	<button class="scroll-top-button" onclick={scrollToTop}> ↑ </button>
 {/if}
 
-<!--svelte-ignore css_unused_selector -->
 <style>
 	.center-toggle {
 		position: fixed;
@@ -73,21 +90,21 @@
 		border-radius: 50%;
 		background: rgba(21, 48, 20, 0.5);
 		backdrop-filter: blur(12px);
-		border: var(--bord);
+		border: var(--border);
 		cursor: pointer;
 		transition:
 			transform 0.3s ease,
 			background 0.3s ease;
 
 		svg {
-			width: 90%;
-			height: 90%;
+			width: 60%;
+			padding: 0;
 		}
 	}
 
 	.center-toggle:hover {
 		transform: scale(1.1);
-		background: rgba(255, 255, 255, 0.25);
+		background: var(--hover);
 	}
 
 	.menu-overlay {
@@ -148,6 +165,10 @@
 		to {
 			opacity: 1;
 		}
+	}
+
+	.theme-picker button.selected {
+		outline: 2px solid var(--accent-1);
 	}
 
 	.scroll-top-button {
